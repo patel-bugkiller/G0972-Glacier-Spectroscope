@@ -1,0 +1,209 @@
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 12, 24, 0.58);
+  z-index: 20;
+  padding: 20px;
+}
+
+.menu-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 36px;
+  text-align: center;
+  animation: fadeSlideIn 0.35s ease-out;
+}
+
+.menu-card.wide {
+  max-width: 720px;
+  text-align: left;
+}
+
+.menu-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan-glow);
+  background: rgba(77, 240, 255, 0.12);
+  border: 1px solid rgba(77, 240, 255, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.menu-badge.success {
+  color: var(--accent-success);
+  background: rgba(77, 255, 184, 0.12);
+  border-color: rgba(77, 255, 184, 0.4);
+}
+
+.menu-badge.danger {
+  color: var(--accent-danger);
+  background: rgba(255, 92, 124, 0.12);
+  border-color: rgba(255, 92, 124, 0.4);
+}
+
+.game-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #ffffff 0%, #8de8ff 60%, #4df0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.game-subtitle, .menu-sub {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #cbe7f8;
+  margin-bottom: 24px;
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-btn {
+  padding: 13px 20px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--frost-white);
+  background: rgba(20, 62, 98, 0.72);
+  border: 1px solid rgba(130, 224, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: rgba(34, 96, 148, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(77, 240, 255, 0.22);
+}
+
+.menu-btn.primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border-color: rgba(155, 231, 255, 0.65);
+}
+
+.menu-btn.primary:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+}
+
+.menu-footer {
+  margin-top: 20px;
+  font-size: 0.78rem;
+  color: #8ab8d4;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0 22px;
+}
+
+.level-card {
+  text-align: left;
+  padding: 16px;
+  background: rgba(13, 44, 72, 0.75);
+  border: 1px solid rgba(116, 224, 255, 0.3);
+  border-radius: 12px;
+  color: var(--frost-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.level-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan-glow);
+}
+
+.level-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan-glow);
+}
+
+.level-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.level-desc {
+  font-size: 0.8rem;
+  color: #b2d7ec;
+  line-height: 1.4;
+}
+
+.manual-grid {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 22px;
+}
+
+.manual-section h3 {
+  font-size: 0.95rem;
+  color: var(--cyan-glow);
+  margin-bottom: 6px;
+}
+
+.manual-section p, .manual-section li {
+  font-size: 0.88rem;
+  color: #d4ecfa;
+  line-height: 1.5;
+}
+
+.manual-section ul {
+  padding-left: 18px;
+}
+
+.stats-box {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 22px;
+  padding: 14px;
+  background: rgba(10, 34, 58, 0.65);
+  border-radius: 10px;
+  border: 1px solid rgba(116, 224, 255, 0.2);
+}
+
+.stats-box div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-box span {
+  font-size: 0.75rem;
+  color: #96c7e2;
+  text-transform: uppercase;
+}
+
+.stats-box strong {
+  font-size: 1.35rem;
+  color: var(--cyan-glow);
+}
+
+@media (max-width: 600px) {
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+  .menu-card {
+    padding: 24px 20px;
+  }
+}
