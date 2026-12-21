@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0972: Glacier Spectroscope</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="app-container">
+    <!-- Main Game Canvas -->
+    <canvas id="game-canvas" aria-label="Glacier Spectroscope Game Canvas"></canvas>
+
+    <!-- HUD Overlay (Visible during PLAYING) -->
+    <div id="hud-overlay" class="hidden">
+      <div class="hud-top-bar">
+        <div class="hud-cluster">
+          <div class="hud-pill" id="hud-level">LEVEL 1</div>
+          <div class="hud-pill" id="hud-score">SCORE: 0</div>
+          <div class="hud-pill" id="hud-locks">LOCKS: 0 / 1</div>
+          <div class="hud-pill hidden" id="hud-timer">TIME: --</div>
+        </div>
+        <div class="hud-cluster">
+          <div class="hud-pill" id="hud-visibility">VISIBILITY: 100%</div>
+          <button id="btn-mute" class="hud-icon-btn" title="Mute / Unmute Audio">🔊</button>
+          <button id="btn-pause" class="hud-icon-btn" title="Pause (ESC)">⏸</button>
+          <button id="btn-restart-hud" class="hud-icon-btn" title="Restart Level (R)">↻</button>
+        </div>
+      </div>
+
+      <!-- Tutorial / Status Banner -->
+      <div id="hud-banner" class="hud-banner hidden">
+        <span id="hud-banner-text"></span>
+      </div>
+
+      <!-- Bottom Spectroscope Control Panel -->
+      <div class="hud-bottom-bar">
+        <div class="spectro-readout">
+          <div class="readout-item">
+            <span class="readout-label">TARGET</span>
+            <span class="readout-value" id="hud-target-name">ICE LOCK α</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">ALIGNMENT</span>
+            <span class="readout-value" id="hud-alignment">0.0°</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">DISPERSION</span>
+            <span class="readout-value" id="hud-dispersion">25.0°</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">WAVELENGTH</span>
+            <span class="readout-value" id="hud-wavelength">486 nm (Cyan)</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">MATCH</span>
+            <span class="readout-value" id="hud-accuracy">0%</span>
+          </div>
+        </div>
+
+        <div class="spectro-controls-bar">
+          <button class="ctrl-btn" id="ctrl-align-left" title="Align Left (A / Left)">◀ Align</button>
+          <button class="ctrl-btn" id="ctrl-align-right" title="Align Right (D / Right)">Align ▶</button>
+          <button class="ctrl-btn" id="ctrl-disp-down" title="Narrow Dispersion (S / Down)">− Disp</button>
+          <button class="ctrl-btn" id="ctrl-disp-up" title="Widen Dispersion (W / Up)">+ Disp</button>
+          <button class="ctrl-btn" id="ctrl-wave-prev" title="Previous Wavelength (Q)">◀ λ</button>
+          <button class="ctrl-btn" id="ctrl-wave-next" title="Next Wavelength (E)">λ ▶</button>
+          <button class="ctrl-btn hidden" id="ctrl-switch-target" title="Switch Target (TAB)">⇄ Target</button>
+          <button class="ctrl-btn primary" id="ctrl-activate" title="Activate / Lock Beam (SPACE)">⚡ ACTIVATE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="screen-menu" class="overlay-screen">
+      <div class="menu-card glass-panel">
+        <div class="menu-badge">PROJECT G0972 • ALPINE OPTICS</div>
+        <h1 class="game-title">GLACIER SPECTROSCOPE</h1>
+        <p class="game-subtitle">Disperse light bands across crevasse-bridge assemblies to unlock elemental seals before drifting fog and shearing snow cornices obscure the icefield.</p>
+        <div class="menu-actions">
+          <button id="btn-start" class="menu-btn primary">START EXPEDITION</button>
+          <button id="btn-level-select" class="menu-btn">SELECT LEVEL</button>
+          <button id="btn-instructions" class="menu-btn">FIELD MANUAL</button>
+        </div>
+        <div class="menu-footer">
+          <span>Controls: WASD / Arrows • Q/E Wavelength • SPACE Activate • TAB Switch</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="screen-levels" class="overlay-screen hidden">
+      <div class="menu-card glass-panel">
+        <h2>SELECT EXPEDITION SECTOR</h2>
+        <div class="level-grid">
+          <button id="btn-select-lvl1" class="level-card">
+            <span class="level-num">SECTOR 01</span>
+            <span class="level-name">Spectroscope Training</span>
+            <span class="level-desc">Single crevasse • Learn alignment, dispersion &amp; absorption matching</span>
+          </button>
+          <button id="btn-select-lvl2" class="level-card">
+            <span class="level-num">SECTOR 02</span>
+            <span class="level-name">Dual-Target Alpine Challenge</span>
+            <span class="level-desc">Dual lanes • Dynamic drifting fog • Shearing snow cornices • Timed</span>
+          </button>
+        </div>
+        <button id="btn-levels-back" class="menu-btn">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="screen-instructions" class="overlay-screen hidden">
+      <div class="menu-card glass-panel wide">
+        <h2>FIELD MANUAL &amp; CONTROLS</h2>
+        <div class="manual-grid">
+          <div class="manual-section">
+            <h3>Objective</h3>
+            <p>Operate the crevasse-bridge spectroscope to split incoming alpine sunlight into spectral bands. Match the target elemental lock's absorption lines before fog obscures the far side or the mission timer expires.</p>
+          </div>
+          <div class="manual-section">
+            <h3>Keyboard Controls</h3>
+            <ul>
+              <li><strong>A / D</strong> or <strong>← / →</strong> : Adjust spectroscope alignment angle</li>
+              <li><strong>W / S</strong> or <strong>↑ / ↓</strong> : Adjust prism dispersion angle</li>
+              <li><strong>Q / E</strong> : Cycle spectral wavelength band</li>
+              <li><strong>SPACE</strong> : Activate / Confirm spectroscope lock</li>
+              <li><strong>TAB</strong> : Switch active target (Level 2)</li>
+              <li><strong>ESC</strong> : Pause / Resume &nbsp;|&nbsp; <strong>R</strong> : Restart level</li>
+            </ul>
+          </div>
+          <div class="manual-section">
+            <h3>Mouse Controls</h3>
+            <p>Click HUD control buttons, click directly on target locks on the canvas to select them, or drag vertically/horizontally on the spectroscope assembly.</p>
+          </div>
+        </div>
+        <button id="btn-instructions-back" class="menu-btn primary">RETURN</button>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="screen-pause" class="overlay-screen hidden">
+      <div class="menu-card glass-panel">
+        <h2>EXPEDITION PAUSED</h2>
+        <p class="menu-sub">Spectroscope assembly on standby.</p>
+        <div class="menu-actions">
+          <button id="btn-resume" class="menu-btn primary">RESUME</button>
+          <button id="btn-restart-pause" class="menu-btn">RESTART LEVEL</button>
+          <button id="btn-quit-menu" class="menu-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="screen-level-complete" class="overlay-screen hidden">
+      <div class="menu-card glass-panel">
+        <div class="menu-badge success">BRIDGE ESTABLISHED</div>
+        <h2 id="lc-title">SECTOR COMPLETE</h2>
+        <p id="lc-summary" class="menu-sub">Elemental lock harmonized. Crevasse bridge stabilized.</p>
+        <div class="stats-box">
+          <div><span>Score</span><strong id="lc-score">0</strong></div>
+          <div><span>Time Bonus</span><strong id="lc-bonus">0</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-next-level" class="menu-btn primary">NEXT LEVEL</button>
+          <button id="btn-lc-replay" class="menu-btn">REPLAY SECTOR</button>
+          <button id="btn-lc-menu" class="menu-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="screen-game-over" class="overlay-screen hidden">
+      <div class="menu-card glass-panel">
+        <div class="menu-badge danger">EXPEDITION FAILED</div>
+        <h2 id="go-title">SIGNAL LOST</h2>
+        <p id="go-reason" class="menu-sub">Drifting fog and time constraints prevented lock synchronization.</p>
+        <div class="menu-actions">
+          <button id="btn-retry" class="menu-btn primary">RETRY SECTOR</button>
+          <button id="btn-go-menu" class="menu-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Complete Screen -->
+    <div id="screen-game-complete" class="overlay-screen hidden">
+      <div class="menu-card glass-panel">
+        <div class="menu-badge success">EXPEDITION MASTERED</div>
+        <h2>ALL SECTORS CLEARED</h2>
+        <p class="menu-sub">You successfully aligned every crevasse-bridge spectroscope across the alpine icefield!</p>
+        <div class="stats-box">
+          <div><span>Final Score</span><strong id="gc-score">0</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-play-again" class="menu-btn primary">PLAY AGAIN</button>
+          <button id="btn-gc-menu" class="menu-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordered Scripts for file:// compatibility -->
+  <script src="js/GameState.js"></script>
+  <script src="js/Input.js"></script>
+  <script src="js/Camera.js"></script>
+  <script src="js/AudioManager.js"></script>
+  <script src="js/ParticleSystem.js"></script>
+  <script src="js/Spectrum.js"></script>
+  <script src="js/LightBeam.js"></script>
+  <script src="js/ElementLock.js"></script>
+  <script src="js/Spectroscope.js"></script>
+  <script src="js/Fog.js"></script>
+  <script src="js/SnowCornice.js"></script>
+  <script src="js/Collision.js"></script>
+  <script src="js/World.js"></script>
+  <script src="js/Player.js"></script>
+  <script src="js/Levels.js"></script>
+  <script src="js/LevelManager.js"></script>
+  <script src="js/Renderer.js"></script>
+  <script src="js/HUD.js"></script>
+  <script src="js/UI.js"></script>
+  <script src="js/Game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
