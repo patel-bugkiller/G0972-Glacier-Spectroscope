@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/menu.css" />
   <link rel="stylesheet" href="css/game.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="../GameTutor/tutor.css" />
 </head>
 <body>
   <div id="app-container">
@@ -223,5 +224,16 @@
   <script src="js/UI.js"></script>
   <script src="js/Game.js"></script>
   <script src="js/main.js"></script>
+  <script defer src="../GameTutor/TutorKnowledge.js"></script>
+  <script defer src="../GameTutor/TutorUI.js"></script>
+  <script defer src="../GameTutor/GameTutor.js"></script>
+  <script defer src="../GameTutor/adapters/GlacierSpectroscopeAdapter.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof GameTutor !== "undefined" && typeof GlacierSpectroscopeAdapter !== "undefined") {
+        new GameTutor("glacier-spectroscope", new GlacierSpectroscopeAdapter());
+      }
+    });
+  </script>
 </body>
 </html>
